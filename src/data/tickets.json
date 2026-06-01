@@ -24,5 +24,18 @@
     "estado": "resuelto",
     "fechaCreacion": "2026-05-30T22:03:57.838Z",
     "prioridad": "Crítica"
+  },
+  {
+    "id": "1780276649047",
+    "nombreSolicitante": "dasdas",
+    "correo": "fsdfsdfsd@gmail.com",
+    "categoria": "cuenta",
+    "descripcion": "fghfghfghgfhfg",
+    "impacto": "alto",
+    "urgencia": "media",
+    "tiempoEstimado": 4,
+    "estado": "pendiente",
+    "fechaCreacion": "2026-06-01T01:17:28.468Z",
+    "prioridad": "Alta"
   }
 ]

@@ -68,11 +68,26 @@ async function loadTickets() {
   ticketsList.innerHTML = ''; 
   try {
     const response = await fetch('/tickets');
-    const tickets = await response.json();
+    let tickets = await response.json();
+
     if (!Array.isArray(tickets)) {
       ticketsList.textContent = 'No se pudieron cargar los tickets';
       return;
     }
+
+    tickets.sort((a, b) => {
+        const impactoValues = { bajo: 1, medio: 2, alto: 3 };
+        const urgenciaValues = { baja: 1, media: 2, alta: 3 };
+        const getScore = (t) => {
+            const imp = impactoValues[t.impacto] || 0;
+            const urg = urgenciaValues[t.urgencia] || 0;
+            const bonusCat = (['red', 'cuenta'].includes(t.categoria) ? 1 : 0);
+            const bonusTime = (Number(t.tiempoEstimado) > 4 ? 1 : 0);
+            return imp + urg + bonusCat + bonusTime;
+        };
+        
+        return getScore(b) - getScore(a);
+    });
 
     if (tickets.length === 0) {
       ticketsList.textContent = 'No hay tickets registrados';
